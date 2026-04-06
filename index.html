@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zach Rogers — Mission-Driven Software Showcase</title>
+  <meta name="description" content="Personal website resume for Zach Rogers, a software engineer focused on practical systems, testing, product delivery, and mission-driven software." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=boska@400,500,700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+      --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+      --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+      --color-bg: #f7f6f2; --color-surface: #f9f8f5; --color-surface-2: #fbfbf9;
+      --color-surface-offset: #f2efea; --color-border: #d4d1ca; --color-divider: #dcd9d5;
+      --color-text: #28251d; --color-text-muted: #66645f; --color-text-faint: #9d9a94;
+      --color-text-inverse: #f9f8f4; --color-primary: #01696f; --color-primary-hover: #0c4e54;
+      --color-orange: #da7101; --shadow-sm: 0 1px 2px rgba(23,22,20,0.05);
+      --shadow-md: 0 8px 24px rgba(23,22,20,0.08); --shadow-lg: 0 18px 42px rgba(23,22,20,0.14);
+      --radius-sm: 0.375rem; --radius-md: 0.75rem; --radius-lg: 1rem; --radius-xl: 1.5rem; --radius-full: 9999px;
+      --content-default: 1120px; --font-display: 'Boska', Georgia, serif; --font-body: 'General Sans', 'Inter', sans-serif;
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614; --color-surface: #1c1b19; --color-surface-2: #201f1d; --color-surface-offset: #24221f;
+      --color-border: #393836; --color-divider: #262523; --color-text: #e2dfd7; --color-text-muted: #b2aea7;
+      --color-text-faint: #817d77; --color-text-inverse: #171614; --color-primary: #4f98a3; --color-primary-hover: #6eaeb8;
+      --color-orange: #fdab43; --shadow-sm: 0 1px 2px rgba(0,0,0,0.24); --shadow-md: 0 8px 24px rgba(0,0,0,0.32);
+      --shadow-lg: 0 18px 42px rgba(0,0,0,0.42);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh; font-family: var(--font-body); font-size: var(--text-base); line-height: 1.6; color: var(--color-text);
+      background: radial-gradient(circle at top right, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 28%), radial-gradient(circle at top left, color-mix(in srgb, var(--color-orange) 8%, transparent), transparent 30%), var(--color-bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; }
+    img, svg { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+    .skip-link { position: absolute; left: -999px; top: var(--space-2); background: var(--color-primary); color: var(--color-text-inverse); padding: var(--space-2) var(--space-4); border-radius: var(--radius-full); }
+    .skip-link:focus { left: var(--space-4); z-index: 99; }
+    .container { width: min(calc(100% - 2rem), var(--content-default)); margin: 0 auto; }
+    .site-header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--color-bg) 82%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) 0; }
+    .brand { display: inline-flex; align-items: center; gap: var(--space-3); font-weight: 600; }
+    .brand svg { width: 38px; height: 38px; color: var(--color-primary); }
+    .nav-links { display: flex; align-items: center; gap: var(--space-5); }
+    .nav-links a { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .nav-links a:hover { color: var(--color-text); }
+    .theme-toggle, .button, .pill-link { transition: transform var(--transition), background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition); }
+    .theme-toggle { width: 44px; height: 44px; border-radius: var(--radius-full); display: grid; place-items: center; background: var(--color-surface); border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); box-shadow: var(--shadow-sm); }
+    .theme-toggle:hover, .button:hover, .pill-link:hover { transform: translateY(-1px); }
+    .hero { padding: clamp(var(--space-12), 12vw, var(--space-24)) 0 var(--space-16); }
+    .hero-grid { display: grid; gap: var(--space-8); align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); color: var(--color-primary); border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    h1, h2 { font-family: var(--font-display); line-height: 1.02; }
+    h1 { font-size: clamp(3.25rem, 8vw, 6.25rem); max-width: 11ch; margin-top: var(--space-5); }
+    .hero-copy { max-width: 60ch; color: var(--color-text-muted); margin-top: var(--space-5); }
+    .hero-actions, .meta-list, .cta-row, .project-links, .social-links, .repo-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .button, .pill-link { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 46px; padding: 0 var(--space-5); border-radius: var(--radius-full); font-size: var(--text-sm); font-weight: 600; border: 1px solid transparent; }
+    .button.primary { background: var(--color-primary); color: var(--color-text-inverse); box-shadow: var(--shadow-md); }
+    .button.primary:hover { background: var(--color-primary-hover); }
+    .button.secondary, .pill-link { background: var(--color-surface); border-color: color-mix(in srgb, var(--color-text) 12%, transparent); }
+    .hero-card, .card, .contact-panel { background: color-mix(in srgb, var(--color-surface) 92%, transparent); border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); box-shadow: var(--shadow-sm); }
+    .hero-card { border-radius: calc(var(--radius-xl) + 0.5rem); padding: var(--space-8); box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+    .hero-card::after { content: ""; position: absolute; inset: auto -20% -25% auto; width: 220px; aspect-ratio: 1; background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 14%, transparent), transparent 70%); pointer-events: none; }
+    .meta-list { margin-top: var(--space-6); }
+    .meta-item { padding: var(--space-3) var(--space-4); background: color-mix(in srgb, var(--color-bg) 30%, var(--color-surface-offset)); border-radius: var(--radius-full); color: var(--color-text-muted); font-size: var(--text-sm); }
+    .section { padding: var(--space-16) 0; }
+    .section-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-8); }
+    .section-head h2 { font-size: var(--text-2xl); }
+    .section-head p, .card p, .card li { color: var(--color-text-muted); }
+    .grid-2, .projects-grid, .repo-grid { display: grid; gap: var(--space-6); }
+    .card { border-radius: var(--radius-xl); padding: var(--space-6); }
+    .card h3 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+    .timeline { display: grid; gap: var(--space-5); }
+    .timeline-item { padding-left: var(--space-5); border-left: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent); }
+    .timeline-item strong { display: block; margin-bottom: var(--space-1); }
+    .skill-cloud { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .skill-cloud span { padding: var(--space-2) var(--space-4); border-radius: var(--radius-full); background: var(--color-surface-offset); border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); font-size: var(--text-sm); }
+    .project-card { display: grid; gap: var(--space-4); }
+    .project-top { display: flex; justify-content: space-between; gap: var(--space-4); align-items: start; }
+    .project-tag { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); color: var(--color-primary); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .repo-card { padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface-offset); border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent); }
+    .repo-meta { margin-top: var(--space-3); color: var(--color-text-faint); font-size: var(--text-sm); }
+    .contact-panel { display: grid; gap: var(--space-5); padding: var(--space-8); border-radius: calc(var(--radius-xl) + 0.5rem); background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 12%, var(--color-surface)), var(--color-surface)); box-shadow: var(--shadow-md); }
+    .social-links a { color: var(--color-text-muted); }
+    .site-footer { padding: var(--space-8) 0 var(--space-10); color: var(--color-text-faint); font-size: var(--text-sm); }
+    .muted { color: var(--color-text-muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95em; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.08fr 0.92fr; } .grid-2, .projects-grid, .repo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 760px) { .nav-links { display: none; } .hero-card, .contact-panel { padding: var(--space-6); } .project-top { flex-direction: column; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top" aria-label="Zach Rogers home">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M10 15.5C10 12.4624 12.4624 10 15.5 10H48.5C51.5376 10 54 12.4624 54 15.5V48.5C54 51.5376 51.5376 54 48.5 54H15.5C12.4624 54 10 51.5376 10 48.5V15.5Z" stroke="currentColor" stroke-width="3"/>
+          <path d="M20 22H44L20 42H44" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Zach Rogers</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#github">GitHub</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Computer scientist and mathematician</span>
+          <h1>Delivering reliable software for complex, real-world systems.</h1>
+          <p class="hero-copy">I am Zach Rogers, a software engineer with experience spanning embedded systems, full-stack application development, testing, and deployment. My work is grounded in building reliable, practical software that performs well in demanding, real-world environments.</p>
+          <div class="hero-actions" style="margin-top: var(--space-6);">
+            <a class="button primary" href="mailto:zachary.rogers508@gmail.com">Email me</a>
+            <a class="button secondary" href="https://github.com/zacharyrogers508-cpu" target="_blank" rel="noopener noreferrer">View GitHub</a>
+          </div>
+          <div class="meta-list" aria-label="Highlights">
+            <span class="meta-item">Boston, MA</span>
+            <span class="meta-item">Open to mission-driven software roles</span>
+            <span class="meta-item">Fairfield University, B.A. Computer Science</span>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Quick profile">
+          <span class="project-tag">Current profile</span>
+          <div style="margin-top: var(--space-4); display:grid; gap: var(--space-4);">
+            <div>
+              <p class="muted" style="font-size: var(--text-sm);">Current role</p>
+              <p>Software Engineer at Array Defense, contributing to embedded acoustic detection systems and real-time signal processing initiatives.</p>
+            </div>
+            <div>
+              <p class="muted" style="font-size: var(--text-sm);">Core strengths</p>
+              <p>Full-stack engineering, API development, testing workflows, debugging, responsive interface implementation, and cross-system integration.</p>
+            </div>
+            <div>
+              <p class="muted" style="font-size: var(--text-sm);">Tech stack</p>
+              <p>JavaScript, Python, Java, C++, React, Node.js, SQL, PostgreSQL, Docker, Git, WordPress.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>About</h2>
+          <p>My background combines software development, system design, and research with a strong interest in contributing to mission-driven organizations and high-impact technical environments.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Profile</h3>
+            <p>I am a Computer Scientist and Mathematician focused on building practical, scalable solutions that simplify complexity, improve user experience, and support reliable operations.</p>
+          </article>
+          <article class="card">
+            <h3>How I work</h3>
+            <p>I work best on projects that require thoughtful execution across architecture, debugging, integration, iteration, and delivery from prototype through deployment.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <h2>Experience</h2>
+          <p>My experience spans embedded engineering, full-stack software development, quality assurance, deployment, and operational problem-solving.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Technical work</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <strong>Array Defense — Software Engineer | 2026–Present</strong>
+                <p>Designed and implemented the HORNET v6 embedded acoustic detection proof of concept on STMicro STM32H7 and Lattice ECP5 FPGA, enabling real-time multi-channel signal processing for situational awareness.</p>
+              </div>
+              <div class="timeline-item">
+                <strong>urKliq — Co-Founder & Software Engineer | 2025–Present</strong>
+                <p>Designed and developed a full-stack social scheduling application featuring real-time chat, event planning, polls, authentication, and supporting backend services, with ownership across prototyping, deployment, and iteration.</p>
+              </div>
+              <div class="timeline-item">
+                <strong>Web Testing & Automation Project | 2025–Present</strong>
+                <p>Developed repeatable testing workflows to validate UI behavior, responsive layouts, cross-browser performance, and end-to-end user flows across web applications.</p>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Broader experience</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <strong>Bridgevolt Web Project | 2024</strong>
+                <p>Partnered with a client to translate requirements into technical architecture and delivered a responsive WordPress website optimized for browser compatibility and mobile usability.</p>
+              </div>
+              <div class="timeline-item">
+                <strong>Rideaway Adventures — Lead Mechanic | 2019–2025</strong>
+                <p>Managed fleet readiness, repairs, and team coordination across four locations, strengthening operational discipline, reliability, and hands-on problem-solving.</p>
+              </div>
+              <div class="timeline-item">
+                <strong>CB Sportif — Mechanic / Technician / Sales | 2024–2025</strong>
+                <p>Provided customer-facing technical support through repair work while also managing inventory and point-of-sale systems.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <p>These projects reflect my experience across embedded systems, product development, testing, and data-driven software applications.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="card project-card">
+            <div class="project-top">
+              <div>
+                <span class="project-tag">Embedded systems</span>
+                <h3 style="margin-top: var(--space-3);">HORNET v6</h3>
+              </div>
+              <span class="muted">Array Defense</span>
+            </div>
+            <p>Designed and implemented an embedded acoustic detection proof of concept using STM32H7 and ECP5 FPGA hardware, contributing to a functional low-cost prototype for real-time situational awareness.</p>
+          </article>
+          <article class="card project-card">
+            <div class="project-top">
+              <div>
+                <span class="project-tag">Full stack</span>
+                <h3 style="margin-top: var(--space-3);">urKliq</h3>
+              </div>
+              <span class="muted">Co-Founder & Software Engineer</span>
+            </div>
+            <p>Developed a social scheduling platform with real-time chat, event coordination, polls, responsive interfaces, REST APIs, data models, and iterative deployment informed by user feedback.</p>
+          </article>
+          <article class="card project-card">
+            <div class="project-top">
+              <div>
+                <span class="project-tag">Testing</span>
+                <h3 style="margin-top: var(--space-3);">Web Testing & Automation</h3>
+              </div>
+              <span class="muted">QA-oriented engineering</span>
+            </div>
+            <p>Built automated workflows to validate functionality, layout behavior, regression coverage, and front-end quality across web applications.</p>
+          </article>
+          <article class="card project-card">
+            <div class="project-top">
+              <div>
+                <span class="project-tag">Data systems</span>
+                <h3 style="margin-top: var(--space-3);">Crypto Orderbook Aggregator</h3>
+              </div>
+              <span class="muted">Containerized analytics app</span>
+            </div>
+            <p>Built a market-data application using public APIs and Docker, then applied analytical models to generate short- and long-term forecasting outputs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="github">
+      <div class="container">
+        <div class="section-head">
+          <h2>GitHub</h2>
+          <p>This section pulls my public repositories directly from GitHub, making recent work and technical projects easy to review.</p>
+        </div>
+        <div class="card">
+          <h3>Live repositories</h3>
+          <p class="muted">This section pulls recent public repositories from <span class="mono">github.com/zacharyrogers508-cpu</span>, giving visitors a direct view into my recent technical work.</p>
+          <div id="github-status" class="repo-meta" aria-live="polite">
+            <span>Status: loading public repositories…</span>
+          </div>
+          <div class="repo-grid" id="repo-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-head">
+          <h2>Education</h2>
+          <p>My academic foundation in computer science and mathematics complements the hands-on engineering work presented throughout this site.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Fairfield University</h3>
+            <p>B.A. in Computer Science with a minor in Mathematics, completed in May 2025.</p>
+            <p style="margin-top: var(--space-3);">Relevant coursework includes Software Engineering, Software Design, Cloud Computing, AI, Cybersecurity, and Visual Analytics.</p>
+          </article>
+          <article class="card">
+            <h3>Leadership</h3>
+            <p>Competed on the Men’s Division I Varsity Rowing Team at Fairfield University from 2021 to 2023, following earlier leadership at Tabor Academy as team captain and recipient of the Harry Kakas Award and Naval Honors.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <h2>Skills</h2>
+          <p>My technical toolkit spans software engineering, web development, testing, debugging, APIs, databases, and deployment tools.</p>
+        </div>
+        <article class="card">
+          <div class="skill-cloud" aria-label="Skills list">
+            <span>JavaScript</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Python</span>
+            <span>Java</span>
+            <span>C++</span>
+            <span>React</span>
+            <span>Node.js</span>
+            <span>REST APIs</span>
+            <span>WebSockets</span>
+            <span>SQL</span>
+            <span>PostgreSQL</span>
+            <span>MySQL</span>
+            <span>Git</span>
+            <span>Docker</span>
+            <span>Bash</span>
+            <span>PowerShell</span>
+            <span>WordPress</span>
+            <span>Testing</span>
+            <span>Debugging</span>
+            <span>Accessibility</span>
+            <span>Performance optimization</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="section-head" style="margin-bottom:0;">
+            <h2>Contact</h2>
+            <p>This site serves as a professional website resume, with direct ways to contact me and review my work.</p>
+          </div>
+          <div class="cta-row">
+            <a class="button primary" href="mailto:zachary.rogers508@gmail.com">zachary.rogers508@gmail.com</a>
+            <a class="button secondary" href="https://github.com/zacharyrogers508-cpu" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <div class="social-links">
+            <a href="tel:15085242667">508-524-2667</a>
+            <a href="mailto:zachary.rogers508@gmail.com">zachary.rogers508@gmail.com</a>
+            <a href="https://github.com/zacharyrogers508-cpu" target="_blank" rel="noopener noreferrer">github.com/zacharyrogers508-cpu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Professional portfolio site for Zach Rogers.</div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.querySelector('[data-theme-toggle]');
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      const renderToggle = () => {
+        toggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+        toggle.innerHTML = theme === 'dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+      };
+      renderToggle();
+      toggle.addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        renderToggle();
+      });
+
+      const githubUsername = 'zacharyrogers508-cpu';
+      const status = document.getElementById('github-status');
+      const repoGrid = document.getElementById('repo-grid');
+
+      async function loadRepos() {
+        try {
+          const res = await fetch(`https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=6`);
+          if (!res.ok) throw new Error('GitHub request failed');
+          const repos = await res.json();
+          const filtered = repos.filter(repo => !repo.fork).slice(0, 4);
+          if (!filtered.length) {
+            status.innerHTML = '<span>Status: no public repos found</span>';
+            repoGrid.innerHTML = '<div class="repo-card"><strong>No repositories found</strong><p class="muted" style="margin-top: var(--space-2);">Once public repos are available, they will appear here automatically.</p></div>';
+            return;
+          }
+          status.innerHTML = `<span>Status: showing ${filtered.length} recent repos from ${githubUsername}</span>`;
+          repoGrid.innerHTML = filtered.map(repo => `
+            <article class="repo-card">
+              <strong><a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${repo.name}</a></strong>
+              <p class="muted" style="margin-top: var(--space-2);">${repo.description || 'No description added yet.'}</p>
+              <div class="repo-meta">
+                <span>${repo.language || 'Mixed stack'}</span>
+                <span>★ ${repo.stargazers_count}</span>
+                <span>Updated ${new Date(repo.updated_at).toLocaleDateString()}</span>
+              </div>
+            </article>
+          `).join('');
+        } catch (error) {
+          status.innerHTML = '<span>Status: unable to load GitHub data right now</span>';
+          repoGrid.innerHTML = '<div class="repo-card"><strong>GitHub unavailable</strong><p class="muted" style="margin-top: var(--space-2);">The site is set up correctly, but GitHub data could not be fetched at this moment.</p></div>';
+        }
+      }
+      loadRepos();
+    })();
+  </script>
+</body>
+</html>
